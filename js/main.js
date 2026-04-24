@@ -1,0 +1,193 @@
+/* =========================================
+   KINOMORI MAIN ENGINE — Multi-page
+   ========================================= */
+
+document.addEventListener('DOMContentLoaded', () => {
+
+  /* ---------- Wait for components injection ---------- */
+  setTimeout(() => {
+    initNavbar();
+    initMobileMenu();
+    initCartListeners();
+    initHeroMode();
+  }, 50);
+
+  initReveal();
+  initStaggerReveal();
+  initShopFilters();
+  initHeroParallax();
+  initSmoothScroll();
+
+  /* ---------- Navbar Glass Effect ---------- */
+  function initNavbar() {
+    const navbar = document.getElementById('navbar');
+    if (!navbar) return;
+    function handleScroll() {
+      if (window.scrollY > 40) {
+        navbar.classList.add('scrolled');
+        navbar.classList.remove('hero-mode');
+      } else {
+        navbar.classList.remove('scrolled');
+        // Re-check if we're on hero
+        checkHeroMode();
+      }
+    }
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    handleScroll();
+  }
+
+  /* ---------- Hero Mode (navbar transparente sobre imagen) ---------- */
+  function initHeroMode() {
+    const navbar = document.getElementById('navbar');
+    const hero = document.querySelector('.hero-bg');
+    if (!navbar || !hero) return;
+    
+    checkHeroMode();
+    
+    function checkHeroMode() {
+      const heroSection = document.querySelector('.hero');
+      if (!heroSection) return;
+      
+      const heroBottom = heroSection.getBoundingClientRect().bottom;
+      if (heroBottom > 60 && window.scrollY < 100) {
+        navbar.classList.add('hero-mode');
+      } else {
+        navbar.classList.remove('hero-mode');
+      }
+    }
+    
+    window.addEventListener('scroll', checkHeroMode, { passive: true });
+  }
+
+  /* ---------- Mobile Menu ---------- */
+  function initMobileMenu() {
+    const mobileToggle = document.getElementById('mobileToggle');
+    const navLinks = document.getElementById('navLinks');
+
+    if (mobileToggle && navLinks) {
+      mobileToggle.addEventListener('click', () => {
+        navLinks.classList.toggle('mobile-open');
+      });
+
+      navLinks.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', () => {
+          navLinks.classList.remove('mobile-open');
+        });
+      });
+    }
+  }
+
+  /* ---------- Cart Drawer Listeners (re-bind after injection) ---------- */
+  function initCartListeners() {
+    document.getElementById('cartTrigger')?.addEventListener('click', openCart);
+    document.getElementById('closeCart')?.addEventListener('click', closeCart);
+    document.getElementById('cartOverlay')?.addEventListener('click', closeCart);
+  }
+
+  /* ---------- Scroll Reveal ---------- */
+  function initReveal() {
+    const revealElements = document.querySelectorAll('.reveal');
+    if (!revealElements.length) return;
+
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, {
+      threshold: 0.1,
+      rootMargin: '0px 0px -60px 0px'
+    });
+
+    revealElements.forEach(el => revealObserver.observe(el));
+  }
+
+  /* ---------- Stagger Children Reveal ---------- */
+  function initStaggerReveal() {
+    const staggerContainers = document.querySelectorAll('.stagger-children');
+    if (!staggerContainers.length) return;
+
+    const staggerObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          staggerObserver.unobserve(entry.target);
+        }
+      });
+    }, {
+      threshold: 0.1,
+      rootMargin: '0px 0px -40px 0px'
+    });
+
+    staggerContainers.forEach(el => staggerObserver.observe(el));
+  }
+
+  /* ---------- Shop Filters ---------- */
+  function initShopFilters() {
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const productCards = document.querySelectorAll('.product-card');
+    if (!filterBtns.length || !productCards.length) return;
+
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+
+        const filter = btn.dataset.filter;
+
+        productCards.forEach((card, index) => {
+          if (filter === 'all' || card.dataset.category === filter) {
+            card.classList.remove('hidden');
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(20px)';
+            setTimeout(() => {
+              card.style.transition = 'opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1), transform 0.5s cubic-bezier(0.16, 1, 0.3, 1)';
+              card.style.opacity = '1';
+              card.style.transform = 'translateY(0)';
+            }, index * 50);
+          } else {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(20px)';
+            setTimeout(() => {
+              card.classList.add('hidden');
+            }, 300);
+          }
+        });
+      });
+    });
+  }
+
+  /* ---------- Hero Parallax ---------- */
+  function initHeroParallax() {
+    const hero = document.querySelector('.hero');
+    if (hero && !window.matchMedia('(pointer: coarse)').matches) {
+      window.addEventListener('mousemove', (e) => {
+        const x = (e.clientX / window.innerWidth - 0.5) * 20;
+        const y = (e.clientY / window.innerHeight - 0.5) * 20;
+        hero.style.setProperty('--mx', x + 'px');
+        hero.style.setProperty('--my', y + 'px');
+      });
+    }
+  }
+
+  /* ---------- Smooth Scroll para enlaces internos ---------- */
+  function initSmoothScroll() {
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        const targetId = this.getAttribute('href');
+        if (targetId === '#') return;
+        const target = document.querySelector(targetId);
+        if (target) {
+          e.preventDefault();
+          target.scrollIntoView({
+            behavior: 'smooth',
+            block: 'start'
+          });
+        }
+      });
+    });
+  }
+
+});

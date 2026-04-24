@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kinomori — Asian Kitchen & Surf Life | Tamraght, Morocco</title>
+  <meta name="description" content="Kinomori: Asian cuisine & lifestyle in Tamraght, Morocco. Fresh flavors, surf vibes, and mindful living. Visit our restaurant and shop.">
+  <meta name="keywords" content="Kinomori, Asian restaurant, Tamraght, Morocco, surf, Taghazout, Japanese food, Chinese food, lifestyle shop">
+  <meta name="author" content="Kinomori">
+  <meta name="robots" content="index, follow">
+  
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://heroic-cascaron-b5fde3.netlify.app/">
+  <meta property="og:title" content="Kinomori — Asian Kitchen & Surf Life">
+  <meta property="og:description" content="Asian cuisine & lifestyle in Tamraght, Morocco. Fresh flavors, surf vibes, and mindful living.">
+  <meta property="og:image" content="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=1200&h=630&fit=crop">
+  
+  <!-- Twitter -->
+  <meta property="twitter:card" content="summary_large_image">
+  <meta property="twitter:url" content="https://heroic-cascaron-b5fde3.netlify.app/">
+  <meta property="twitter:title" content="Kinomori — Asian Kitchen & Surf Life">
+  <meta property="twitter:description" content="Asian cuisine & lifestyle in Tamraght, Morocco. Fresh flavors, surf vibes, and mindful living.">
+  <meta property="twitter:image" content="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=1200&h=630&fit=crop">
+  
+  <!-- Canonical -->
+  <link rel="canonical" href="https://heroic-cascaron-b5fde3.netlify.app/">
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    /* ===== HERO CON IMAGEN DE FONDO ===== */
+    .hero {
+      height: 100dvh;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 5rem 5% 2rem;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    /* Imagen de fondo grande */
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+    }
+    .hero-bg img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 60%;
+      animation: kenBurns 20s ease-in-out infinite alternate;
+    }
+    .hero-bg::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to bottom,
+        rgba(26,26,26,0.3) 0%,
+        rgba(26,26,26,0.2) 40%,
+        rgba(26,26,26,0.5) 100%
+      );
+    }
+    
+    @keyframes kenBurns {
+      0% { transform: scale(1); }
+      100% { transform: scale(1.08); }
+    }
+    
+    .hero-content {
+      text-align: center;
+      max-width: 700px;
+      width: 100%;
+      position: relative;
+      z-index: 2;
+      animation: fadeInUp 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      opacity: 0;
+      transform: translateY(30px);
+    }
+    .hero-subtitle {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: clamp(0.95rem, 3vw, 1.5rem);
+      color: rgba(255,255,255,0.9);
+      opacity: 0;
+      margin-bottom: 0.2rem;
+      animation: fadeInUp 1s 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+    }
+    .hero-content h1 {
+      font-size: clamp(3.5rem, 12vw, 8rem);
+      line-height: 1.05;
+      margin-bottom: 0.4rem;
+      opacity: 0;
+      animation: fadeInUp 1s 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      letter-spacing: -0.02em;
+      color: #fff;
+      text-shadow: 0 4px 30px rgba(0,0,0,0.4);
+    }
+    .hero-location {
+      font-size: clamp(0.85rem, 2.2vw, 1.1rem);
+      max-width: 90%;
+      margin: 0 auto 1.5rem;
+      line-height: 1.4;
+      opacity: 0;
+      animation: fadeInUp 1s 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      color: rgba(255,255,255,0.85);
+      text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+    }
+    .hero-buttons {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+      opacity: 0;
+      animation: fadeInUp 1s 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    .hero-buttons .btn {
+      padding: 0.7rem 1.8rem;
+      font-size: 0.85rem;
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .hero-buttons .btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    }
+    
+    /* Botones en hero - estilo especial para fondo oscuro */
+    .hero .btn-primary {
+      background: #fff;
+      color: var(--forest);
+    }
+    .hero .btn-primary:hover {
+      background: var(--sand);
+      color: var(--forest);
+    }
+    .hero .btn-outline {
+      border-color: rgba(255,255,255,0.6);
+      color: #fff;
+    }
+    .hero .btn-outline:hover {
+      background: rgba(255,255,255,0.15);
+      border-color: #fff;
+    }
+
+    /* Floating particles */
+    .particles {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 1;
+    }
+    .particle {
+      position: absolute;
+      width: 4px;
+      height: 4px;
+      background: rgba(255,255,255,0.2);
+      border-radius: 50%;
+      animation: float 8s infinite ease-in-out;
+    }
+    .particle:nth-child(1) { left: 10%; top: 20%; animation-delay: 0s; }
+    .particle:nth-child(2) { left: 25%; top: 60%; animation-delay: 2s; width: 6px; height: 6px; }
+    .particle:nth-child(3) { left: 45%; top: 30%; animation-delay: 4s; }
+    .particle:nth-child(4) { left: 70%; top: 70%; animation-delay: 1s; width: 5px; height: 5px; }
+    .particle:nth-child(5) { left: 85%; top: 40%; animation-delay: 3s; }
+    .particle:nth-child(6) { left: 55%; top: 80%; animation-delay: 5s; width: 3px; height: 3px; }
+
+    /* Scroll down indicator */
+    .scroll-hint {
+      position: absolute;
+      bottom: 2rem;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+      opacity: 0;
+      animation: fadeInUp 1s 1.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      cursor: pointer;
+      z-index: 2;
+    }
+    .scroll-hint span {
+      font-size: 0.7rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.7);
+    }
+    .scroll-hint .arrow {
+      width: 20px;
+      height: 20px;
+      border-right: 2px solid rgba(255,255,255,0.8);
+      border-bottom: 2px solid rgba(255,255,255,0.8);
+      transform: rotate(45deg);
+      animation: bounceArrow 2s infinite;
+    }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0) scale(1); opacity: 0.3; }
+      50% { transform: translateY(-20px) scale(1.2); opacity: 0.6; }
+    }
+    @keyframes bounceArrow {
+      0%, 100% { transform: rotate(45deg) translateY(0); }
+      50% { transform: rotate(45deg) translateY(8px); }
+    }
+
+    /* ===== DAILY MENU SECTION ===== */
+    .daily-menu {
+      padding: 5rem 5%;
+      background: var(--cream);
+    }
+    .daily-menu-header {
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+    .daily-menu-header h2 {
+      font-family: var(--font-heading);
+      font-size: clamp(2rem, 4vw, 3rem);
+      color: var(--forest);
+      margin-bottom: 0.5rem;
+    }
+    .daily-menu-header p {
+      color: var(--stone);
+      font-size: 1rem;
+    }
+    .menu-date {
+      display: inline-block;
+      background: var(--light-forest);
+      color: var(--forest);
+      padding: 0.4rem 1.2rem;
+      border-radius: 100px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      margin-top: 1rem;
+      letter-spacing: 1px;
+    }
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+    .menu-card {
+      background: var(--sand);
+      border-radius: var(--radius-lg);
+      padding: 2rem;
+      border: 1px solid rgba(0,0,0,0.04);
+      transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+      position: relative;
+      overflow: hidden;
+    }
+    .menu-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 4px;
+      height: 100%;
+      background: var(--terracotta);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+    .menu-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 40px rgba(0,0,0,0.08);
+    }
+    .menu-card:hover::before {
+      opacity: 1;
+    }
+    .menu-card h3 {
+      font-family: var(--font-heading);
+      font-size: 1.3rem;
+      color: var(--forest);
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .menu-card h3 .emoji {
+      font-size: 1.5rem;
+    }
+    .menu-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding: 0.6rem 0;
+      border-bottom: 1px dashed rgba(0,0,0,0.08);
+    }
+    .menu-item:last-child {
+      border-bottom: none;
+    }
+    .menu-item-name {
+      font-weight: 500;
+      color: var(--charcoal);
+      font-size: 0.95rem;
+    }
+    .menu-item-price {
+      font-weight: 600;
+      color: var(--terracotta);
+      font-size: 0.9rem;
+      white-space: nowrap;
+    }
+    .menu-item-desc {
+      font-size: 0.8rem;
+      color: var(--stone);
+      margin-top: 0.15rem;
+    }
+    .menu-note {
+      text-align: center;
+      margin-top: 2rem;
+      color: var(--stone);
+      font-size: 0.85rem;
+      font-style: italic;
+    }
+
+    /* ===== INSTAGRAM / SOCIAL PROOF ===== */
+    .social-proof {
+      padding: 5rem 5%;
+      background: var(--sand);
+    }
+    .social-proof-header {
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+    .social-proof-header h2 {
+      font-family: var(--font-heading);
+      font-size: clamp(2rem, 4vw, 3rem);
+      color: var(--forest);
+      margin-bottom: 0.5rem;
+    }
+    .social-proof-header p {
+      color: var(--stone);
+      font-size: 1rem;
+    }
+    .instagram-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.5rem;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    .instagram-item {
+      aspect-ratio: 1;
+      overflow: hidden;
+      border-radius: var(--radius);
+      position: relative;
+      cursor: pointer;
+    }
+    .instagram-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .instagram-item:hover img {
+      transform: scale(1.1);
+    }
+    .instagram-item::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: rgba(26,26,26,0);
+      transition: background 0.3s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .instagram-item:hover::after {
+      background: rgba(26,26,26,0.3);
+    }
+    .instagram-item .insta-icon {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) scale(0);
+      z-index: 2;
+      color: #fff;
+      transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .instagram-item:hover .insta-icon {
+      transform: translate(-50%, -50%) scale(1);
+    }
+    .instagram-cta {
+      text-align: center;
+      margin-top: 2rem;
+    }
+    .instagram-cta a {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: var(--forest);
+      font-weight: 500;
+      font-size: 0.9rem;
+      transition: color 0.3s ease;
+    }
+    .instagram-cta a:hover {
+      color: var(--terracotta);
+    }
+
+    /* Footer reveal */
+    footer.contact {
+      padding: 5rem 5%;
+      position: relative;
+    }
+    footer.contact::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 5%;
+      right: 5%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--border), transparent);
+    }
+
+    /* ===== MOBILE ===== */
+    @media (max-width: 768px) {
+      .instagram-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+    @media (max-width: 480px) {
+      .hero { padding: 4.5rem 5% 1.5rem; }
+      .hero-content h1 { font-size: clamp(3rem, 14vw, 5.5rem); }
+      .hero-subtitle { font-size: 0.95rem; }
+      .hero-location { font-size: 0.82rem; margin-bottom: 1.2rem; }
+      .hero-buttons .btn { padding: 0.6rem 1.5rem; font-size: 0.82rem; }
+      footer.contact { padding: 3rem 5%; }
+      .menu-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar injected by components.js -->
+  <nav class="navbar" id="navbar"></nav>
+
+  <!-- ==================== HERO (fullscreen con imagen) ==================== -->
+  <section class="hero" id="home">
+    <div class="hero-bg">
+      <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=1920&h=1080&fit=crop&q=80" alt="Ocean waves at sunset - Kinomori Tamraght" loading="eager">
+    </div>
+    <div class="particles">
+      <div class="particle"></div>
+      <div class="particle"></div>
+      <div class="particle"></div>
+      <div class="particle"></div>
+      <div class="particle"></div>
+      <div class="particle"></div>
+    </div>
+    <div class="hero-content">
+      <p class="hero-subtitle" data-i18n="hero.subtitle">Nourishment & Waves</p>
+      <h1 data-i18n="hero.title">KINOMORI</h1>
+      <p class="hero-location" data-i18n="hero.location">Asian Kitchen & Surf Life — Tamraght, Morocco</p>
+      <div class="hero-buttons">
+        <a href="shop.html" class="btn btn-primary" data-i18n="hero.btn_shop">Explore Shop</a>
+        <a href="story.html" class="btn btn-outline" data-i18n="hero.btn_story">Our Story</a>
+      </div>
+    </div>
+    <div class="scroll-hint" onclick="document.getElementById('daily-menu').scrollIntoView({behavior:'smooth'})">
+      <span>Scroll</span>
+      <div class="arrow"></div>
+    </div>
+  </section>
+
+  <!-- ==================== DAILY MENU ==================== -->
+  <section class="daily-menu" id="daily-menu">
+    <div class="daily-menu-header reveal">
+      <h2 data-i18n="menu.title">Today's Menu</h2>
+      <p data-i18n="menu.subtitle">Fresh ingredients, honest flavors</p>
+      <span class="menu-date" id="menuDate"></span>
+    </div>
+    <div class="menu-grid stagger-children">
+      <div class="menu-card">
+        <h3><span class="emoji">🍜</span> <span data-i18n="menu.starters">Starters</span></h3>
+        <div class="menu-item">
+          <div>
+            <div class="menu-item-name" data-i18n="menu.miso">Miso Soup</div>
+            <div class="menu-item-desc" data-i18n="menu.miso_desc">Traditional with tofu & wakame</div>
+          </div>
+          <span class="menu-item-price">35 MAD</span>
+        </div>
+        <div class="menu-item">
+          <div>
+            <div class="menu-item-name" data-i18n="menu.gyoza">Gyoza (6 pcs)</div>
+            <div class="menu-item-desc" data-i18n="menu.gyoza_desc">Pan-fried pork or vegetable</div>
+          </div>
+          <span class="menu-item-price">55 MAD</span>
+        </div>
+        <div class="menu-item">
+          <div>
+            <div class="menu-item-name" data-i18n="menu.edamame">Edamame</div>
+            <div class="menu-item-desc" data-i18n="menu.edamame_desc">Steamed with sea salt</div>
+          </div>
+          <span class="menu-item-price">30 MAD</span>
+        </div>
+      </div>
+      
+      <div class="menu-card">
+        <h3><span class="emoji">🍱</span> <span data-i18n="menu.mains">Main Dishes</span></h3>
+        <div class="menu-item">
+          <div>
+            <div class="menu-item-name" data-i18n="menu.ramen">Tonkotsu Ramen</div>
+            <div class="menu-item-desc" data-i18n="menu.ramen_desc">Rich pork broth, chashu, egg</div>
+          </div>
+          <span class="menu-item-price">95 MAD</span>
+        </div>
+        <div class="menu-item">
+          <div>
+            <div class="menu-item-name" data-i18n="menu.donburi">Chicken Teriyaki Donburi</div>
+            <div class="menu-item-desc" data-i18n="menu.donburi_desc">Grilled chicken over rice</div>
+          </div>
+          <span class="menu-item-price">85 MAD</span>
+        </div>
+        <div class="menu-item">
+          <div>
+            <div class="menu-item-name" data-i18n="menu.padthai">Pad Thai</div>
+            <div class="menu-item-desc" data-i18n="menu.padthai_desc">Rice noodles, shrimp or tofu</div>
+          </div>
+          <span class="menu-item-price">80 MAD</span>
+        </div>
+      </div>
+      
+      <div class="menu-card">
+        <h3><span class="emoji">🍰</span> <span data-i18n="menu.desserts">Desserts & Drinks</span></h3>
+        <div class="menu-item">
+          <div>
+            <div class="menu-item-name" data-i18n="menu.mochi">Mochi Ice Cream</div>
+            <div class="menu-item-desc" data-i18n="menu.mochi_desc">Matcha, mango, or sesame</div>
+          </div>
+          <span class="menu-item-price">40 MAD</span>
+        </div>
+        <div class="menu-item">
+          <div>
+            <div class="menu-item-name" data-i18n="menu.matcha">Matcha Latte</div>
+            <div class="menu-item-desc" data-i18n="menu.matcha_desc">Ceremonial grade, oat milk</div>
+          </div>
+          <span class="menu-item-price">45 MAD</span>
+        </div>
+        <div class="menu-item">
+          <div>
+            <div class="menu-item-name" data-i18n="menu.thai_tea">Thai Iced Tea</div>
+            <div class="menu-item-desc" data-i18n="menu.thai_tea_desc">Creamy, spiced, refreshing</div>
+          </div>
+          <span class="menu-item-price">35 MAD</span>
+        </div>
+      </div>
+    </div>
+    <p class="menu-note reveal" data-i18n="menu.note">Menu changes seasonally based on freshest local ingredients</p>
+  </section>
+
+  <!-- ==================== INSTAGRAM / SOCIAL PROOF ==================== -->
+  <section class="social-proof" id="social">
+    <div class="social-proof-header reveal">
+      <h2 data-i18n="social.title">Follow the Journey</h2>
+      <p data-i18n="social.subtitle">@kinomori_s on Instagram</p>
+    </div>
+    <div class="instagram-grid stagger-children">
+      <div class="instagram-item">
+        <img src="https://images.unsplash.com/photo-1569718212165-3a8278d5f624?w=400&h=400&fit=crop" alt="Ramen bowl" loading="lazy">
+        <svg class="insta-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+      </div>
+      <div class="instagram-item">
+        <img src="https://images.unsplash.com/photo-1553621042-f6e147245754?w=400&h=400&fit=crop" alt="Sushi platter" loading="lazy">
+        <svg class="insta-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+      </div>
+      <div class="instagram-item">
+        <img src="https://images.unsplash.com/photo-1502680390469-be75c86b636f?w=400&h=400&fit=crop" alt="Surfing in Morocco" loading="lazy">
+        <svg class="insta-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+      </div>
+      <div class="instagram-item">
+        <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=400&h=400&fit=crop" alt="Fresh poke bowl" loading="lazy">
+        <svg class="insta-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+      </div>
+      <div class="instagram-item">
+        <img src="https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?w=400&h=400&fit=crop" alt="Cocktails" loading="lazy">
+        <svg class="insta-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+      </div>
+      <div class="instagram-item">
+        <img src="https://images.unsplash.com/photo-1545205597-3d9d02c29597?w=400&h=400&fit=crop" alt="Yoga by the ocean" loading="lazy">
+        <svg class="insta-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+      </div>
+      <div class="instagram-item">
+        <img src="https://images.unsplash.com/photo-1579584425555-c3ce17fd4351?w=400&h=400&fit=crop" alt="Japanese ceramics" loading="lazy">
+        <svg class="insta-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+      </div>
+      <div class="instagram-item">
+        <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=400&h=400&fit=crop" alt="Sunset in Morocco" loading="lazy">
+        <svg class="insta-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+      </div>
+    </div>
+    <div class="instagram-cta reveal">
+      <a href="https://www.instagram.com/kinomori_s/" target="_blank" rel="noopener noreferrer">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+        <span data-i18n="social.cta">Follow @kinomori_s</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="contact" id="footer"></footer>
+
+  <script src="js/i18n.js"></script>
+  <script src="js/components.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    // Set today's date in menu
+    const dateOptions = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+    document.getElementById('menuDate').textContent = new Date().toLocaleDateString('en-US', dateOptions);
+  </script>
+</body>
+</html>
